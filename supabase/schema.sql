@@ -38,3 +38,30 @@ create policy "Users can delete own hafalan entries"
 on public.hafalan_entries
 for delete
 using (auth.uid() = user_id);
+
+create table if not exists public.quran_ayahs (
+  surah_number integer not null check (surah_number between 1 and 114),
+  ayah_number integer not null check (ayah_number > 0),
+  arabic text not null,
+  arabic_tajweed text not null,
+  transliteration text not null,
+  translation text not null,
+  page_number integer not null check (page_number > 0),
+  juz_number integer not null check (juz_number > 0),
+  word_count integer not null default 0 check (word_count >= 0),
+  created_at timestamptz not null default timezone('utc', now()),
+  updated_at timestamptz not null default timezone('utc', now()),
+  primary key (surah_number, ayah_number)
+);
+
+create index if not exists quran_ayahs_surah_ayah_idx
+on public.quran_ayahs (surah_number, ayah_number);
+
+alter table public.quran_ayahs enable row level security;
+
+drop policy if exists "Public can read quran ayahs" on public.quran_ayahs;
+
+create policy "Public can read quran ayahs"
+on public.quran_ayahs
+for select
+using (true);

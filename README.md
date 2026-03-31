@@ -14,6 +14,7 @@ Aplikasi web sederhana untuk mencatat progres hafalan Al-Quran. Stack yang dipak
 - Ringkasan total catatan, target baru, dan progres murajaah
 - Login per user
 - Data tersimpan di Supabase dan terisolasi per akun
+- Data ayat Qur'an dibaca dari database lebih dulu, lalu otomatis disinkronkan per surat saat pertama kali dibutuhkan
 
 ## Menjalankan lokal
 
@@ -34,8 +35,11 @@ cp .env.example .env.local
 ```env
 NEXT_PUBLIC_SUPABASE_URL=...
 NEXT_PUBLIC_SUPABASE_ANON_KEY=...
+SUPABASE_SERVICE_ROLE_KEY=...
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
+
+`SUPABASE_SERVICE_ROLE_KEY` dipakai server untuk menyimpan cache ayat Qur'an ke database. Simpan variabel ini hanya di server dan jangan pernah diekspos ke client.
 
 1. Jalankan SQL di `supabase/schema.sql` melalui Supabase SQL Editor.
 

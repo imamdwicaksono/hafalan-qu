@@ -10,3 +10,14 @@ export type HafalanEntry = {
   notes: string | null;
   created_at: string;
 };
+
+export type QuranAyah = {
+  number: number;
+  arabic: string;
+  arabic_tajweed: string;
+  transliteration: string;
+  translation: string;
+  page_number: number;
+  juz_number: number;
+  word_count: number;
+};

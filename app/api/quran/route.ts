@@ -1,20 +1,5 @@
 import { NextResponse } from "next/server";
-
-type RemoteAyah = {
-  numberInSurah: number;
-  text: string;
-};
-
-type RemoteEdition = {
-  edition: {
-    identifier: string;
-  };
-  ayahs: RemoteAyah[];
-};
-
-type RemoteResponse = {
-  data: RemoteEdition[];
-};
+import { getQuranAyahsRange } from "@/lib/quran-store";
 
 export async function GET(request: Request) {
   const requestUrl = new URL(request.url);
@@ -31,39 +16,7 @@ export async function GET(request: Request) {
   }
 
   try {
-    const response = await fetch(
-      `https://api.alquran.cloud/v1/surah/${surah}/editions/quran-uthmani,id.indonesian`,
-      {
-        next: { revalidate: 86400 }
-      }
-    );
-
-    if (!response.ok) {
-      return NextResponse.json({ error: "Gagal memuat ayat dari sumber bacaan." }, { status: 502 });
-    }
-
-    const payload = (await response.json()) as RemoteResponse;
-    const arabicEdition = payload.data.find(
-      (edition) => edition.edition.identifier === "quran-uthmani"
-    );
-    const translationEdition = payload.data.find(
-      (edition) => edition.edition.identifier === "id.indonesian"
-    );
-
-    if (!arabicEdition || !translationEdition) {
-      return NextResponse.json({ error: "Teks ayat belum tersedia." }, { status: 502 });
-    }
-
-    const ayahs = arabicEdition.ayahs
-      .filter((ayah) => ayah.numberInSurah >= start && ayah.numberInSurah <= end)
-      .map((ayah) => ({
-        number: ayah.numberInSurah,
-        arabic: ayah.text,
-        translation:
-          translationEdition.ayahs.find(
-            (translationAyah) => translationAyah.numberInSurah === ayah.numberInSurah
-          )?.text ?? ""
-      }));
+    const ayahs = await getQuranAyahsRange({ surah, start, end });
 
     if (ayahs.length === 0) {
       return NextResponse.json({ error: "Rentang ayat tidak ditemukan." }, { status: 404 });

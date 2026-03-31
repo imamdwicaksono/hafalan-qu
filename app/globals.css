@@ -875,10 +875,37 @@ textarea {
 .mushaf-sheet-head {
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
   gap: 12px;
   margin-bottom: 12px;
   padding-bottom: 10px;
   border-bottom: 1px solid rgba(111, 101, 88, 0.1);
+}
+
+.mushaf-head-meta {
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+}
+
+.mushaf-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.mushaf-meta-pill,
+.ayah-detail-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(41, 89, 75, 0.08);
+  border: 1px solid rgba(41, 89, 75, 0.1);
+  color: var(--forest);
+  font-size: 0.76rem;
+  font-weight: 650;
 }
 
 .mushaf-marker,
@@ -907,6 +934,7 @@ textarea {
 
 .mushaf-theme-indopak .mushaf-basmala,
 .mushaf-theme-indopak .mushaf-arabic-flow,
+.mushaf-theme-indopak .mushaf-arabic-flow-tajweed,
 .mushaf-theme-indopak .ayah-arabic {
   color: #47372a;
   letter-spacing: 0.01em;
@@ -915,12 +943,14 @@ textarea {
 
 .mushaf-theme-nusantara .mushaf-basmala,
 .mushaf-theme-nusantara .mushaf-arabic-flow,
+.mushaf-theme-nusantara .mushaf-arabic-flow-tajweed,
 .mushaf-theme-nusantara .ayah-arabic {
   color: #315046;
 }
 
 .mushaf-theme-minimal .mushaf-basmala,
 .mushaf-theme-minimal .mushaf-arabic-flow,
+.mushaf-theme-minimal .mushaf-arabic-flow-tajweed,
 .mushaf-theme-minimal .ayah-arabic {
   color: #2b2b2b;
 }
@@ -956,6 +986,23 @@ textarea {
 
 .mushaf-note-copy {
   color: var(--text);
+}
+
+.mushaf-support-copy,
+.mushaf-translation-copy {
+  margin: 6px 0 0;
+  line-height: 1.6;
+}
+
+.mushaf-support-copy,
+.ayah-latin {
+  color: #5b4733;
+  font-size: 0.96rem;
+}
+
+.mushaf-translation-copy {
+  color: var(--muted);
+  font-size: 0.92rem;
 }
 
 .mushaf-loading {
@@ -1060,11 +1107,29 @@ textarea {
   font-weight: 500;
 }
 
+.ayah-arabic-tajweed,
+.mushaf-arabic-flow-tajweed {
+  unicode-bidi: plaintext;
+}
+
+.ayah-latin {
+  margin: 10px 0 0;
+  font-style: italic;
+  line-height: 1.6;
+}
+
 .ayah-translation {
   margin: 8px 0 0;
   color: var(--muted);
   line-height: 1.55;
   font-size: 0.94rem;
+}
+
+.ayah-detail-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
 }
 
 .mushaf-page {
@@ -1093,6 +1158,99 @@ textarea {
   color: #3b3128;
   word-spacing: 0.04em;
   text-wrap: pretty;
+}
+
+.tajweed-guide {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tajweed-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.66);
+  border: 1px solid rgba(31, 27, 22, 0.08);
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
+.tajweed-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.tajweed-mark {
+  font-weight: 650;
+}
+
+.ayah-end-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.55em;
+  height: 1.55em;
+  margin-inline: 0.2em 0.1em;
+  border: 1px solid rgba(41, 89, 75, 0.18);
+  border-radius: 999px;
+  color: var(--forest);
+  font-size: 0.72em;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.tajweed-ham_wasl {
+  color: #2d7f5e;
+}
+
+.tajweed-laam_shamsiyah {
+  color: #c15b2d;
+}
+
+.tajweed-madda_normal {
+  color: #7b4bc1;
+}
+
+.tajweed-madda_permissible {
+  color: #1f6fb2;
+}
+
+.tajweed-madda_necessary {
+  color: #b04d82;
+}
+
+.tajweed-ghunnah,
+.tajweed-idgham_ghunnah,
+.tajweed-idgham_shafawi {
+  color: #8c6f1a;
+}
+
+.tajweed-qalaqah {
+  color: #b13e3e;
+}
+
+.tajweed-ikhafa,
+.tajweed-ikhafa_shafawi,
+.tajweed-iqlab,
+.tajweed-idgham_wo_ghunnah {
+  color: #4c5ac7;
+}
+
+.mushaf-support-list {
+  display: grid;
+  gap: 10px;
+}
+
+.mushaf-support-card {
+  padding: 12px 14px;
+  border: 1px solid rgba(31, 27, 22, 0.08);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.62);
 }
 
 .mushaf-footer {
@@ -1188,6 +1346,14 @@ textarea {
   .mushaf-style-grid {
     grid-template-columns: 1fr;
     display: grid;
+  }
+
+  .mushaf-head-meta {
+    justify-items: start;
+  }
+
+  .mushaf-meta-row {
+    justify-content: flex-start;
   }
 }
 
@@ -1390,6 +1556,12 @@ textarea {
 
   .mushaf-basmala {
     font-size: 1.4rem;
+  }
+
+  .tajweed-guide,
+  .ayah-detail-row,
+  .mushaf-meta-row {
+    gap: 6px;
   }
 
   .empty-table-state {

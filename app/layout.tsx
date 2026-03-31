@@ -10,7 +10,8 @@ const uiFont = Instrument_Sans({
 
 const displayFont = Newsreader({
   subsets: ["latin"],
-  variable: "--font-display"
+  variable: "--font-display",
+  adjustFontFallback: false
 });
 
 const arabicFont = Noto_Naskh_Arabic({
